@@ -1,10 +1,10 @@
 Welcome to the duDatepicker wiki!
 
 ### Contents
-* [Installation](../Installation)
-* [Options](../Options)
-* [Usage](../Usage)
-* [Usage (Vue)](../Usage-(Vue))
+* [Installation](Installation)
+* [Options](Options)
+* [Usage](Usage)
+* [Usage (Vue)](Usage-(Vue))
 * [DEMO](https://dmuy.github.io/duDatepicker/)
 
 ## Screenshots
