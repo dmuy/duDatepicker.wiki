@@ -11,7 +11,7 @@ Vue.use(vueDatePicker)
 Vue.use(vueDatePicker, { theme: 'dark', format: 'mmmm d, yyyy' })
 ```
 
-## Nuxt
+### Nuxt
 In the `plugins` folder, create `duDatepicker.js` and paste the script above (only use one line of `Vue.use()`)
 
 In `nuxt.config.js`
