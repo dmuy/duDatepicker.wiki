@@ -7,7 +7,7 @@ duDatepicker(
 )
 ```
 
-## Default configurations
+## Configurations
 ```javascript
 {
   // Determines the date format
