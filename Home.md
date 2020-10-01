@@ -5,7 +5,8 @@ Welcome to the duDatepicker wiki!
 * [Options](Options)
 * [Usage](Usage)
 * [Usage (Vue)](Usage-(Vue))
-* [DEMO](https://dmuy.github.io/duDatepicker/)
+
+[**DEMO**](https://dmuy.github.io/duDatepicker/)
 
 ## Screenshots
 ![alt text](https://i.imgur.com/cBFuALu.png "Date picker")
