@@ -1,5 +1,4 @@
-# Installation
-## NPM
+# NPM
 Install via npm:
 ```
 npm i @dmuy/datepicker
@@ -11,7 +10,7 @@ import '@dmuy/datepicker/dist/duDatepicker.css'
 import duDatepicker from '@dmuy/datepicker'
 ```
 
-### Old version (with jQuery dependency)
+## Old version (with jQuery dependency)
 ```
 npm i @dmuy/jquery-datepicker
 ```
@@ -23,7 +22,7 @@ import duDatepicker from '@dmuy/jquery-datepicker'
 ```
 
 
-## CDN
+# CDN
 Use the following if you don't want to host the `js` and `css` files:
 ```
 https://cdn.jsdelivr.net/gh/dmuy/duDatepicker@{version}/duDatepicker.css
@@ -38,7 +37,7 @@ https://cdn.jsdelivr.net/gh/dmuy/duDatepicker@{version}/duDatepicker.min.js
 
 [Learn more about the CDN](https://www.jsdelivr.com/features#gh)
 
-## Self Hosting
+# Self Hosting
 Copy `duDatepicker.css` and `duDatepicker.js` (or the minified versions `*.min.js` and `*.min.css`) in the `dist` folder and include in your app:
 ```html
 <link rel="stylesheet" type="text/css" href="{path-to}/duDatepicker.css">
