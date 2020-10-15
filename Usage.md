@@ -62,6 +62,11 @@ You can also specify both the mininum and maximum date to create a specific date
 <input type="text" id="datepicker" data-mindate="1/1/2016" data-maxdate="2/1/2016"/>
 ```
 
+Or thru js configuration
+```javascript
+duDatepicker('#datepicker', { minDate: 'today', maxDate: '10/30/2016' });
+```
+
 ## Disabling specific dates and/or days
 To disable specific date(s) or date range(s) use the `disabledDates` configuration:
 ```javascript
