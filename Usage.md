@@ -146,6 +146,18 @@ duDatepicker('#daterange', {
 ```
 The above script uses the configurations `fromTarget` and `toTarget` to use as the display input elements.
 
+## Multiple Date Select
+To enable multiple date selection, set the `multiple` configuration to `true`.
+```javascript
+duDatepicker('#dateinput', { multiple: true })
+
+// with default value
+duDatepicker('#dateinput', { multiple: true, format: 'mm/dd/yyyy', value: ['08/01/2021','08/29/2021'] })
+
+// setting the value
+duDatepicker('#dateinput', 'setValue', ['08/01/2021','08/29/2021'])
+```
+
 ## Internationalization
 The date picker offers the following `i18n` presets: 
 | Language          | Usage (object or string)          |
