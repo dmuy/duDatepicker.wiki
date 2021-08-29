@@ -36,6 +36,8 @@ duDatepicker(
   fromTarget: null,     
   // Date to target input element (range mode)
   toTarget: null, 
+  // Determines if date picker can select multiple dates
+  multiple: false,
   // callback functions
   events: {
     // Callback function on date selection
