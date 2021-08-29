@@ -20,6 +20,12 @@ duDatepicker('#datepicker', { minDate: 'today', maxDate: '10/30/2016' });
 ```
 If you specify the `minDate` and/or `maxDate` and place the `data-mindate` and/or `data-maxdate` on the input element, the value of the attribute will take precedence. For example if you specify `minDate: 'today'` in the config and placed a `data-mindate="01/20/2018"`, the min date (for the input with `data-mindate` attribute) will be `01/20/2018`.
 
+### Setting defaults
+You can set the default configurations globally by calling `duDatepicker.defaults()`.
+```javascript
+duDatepicker.defaults({ auto: true, theme: 'dark', format: 'mmmm d, yyyy' });
+```
+
 ## Usable built-in methods
 Below are some built-in methods you can use (assuming the date picker is already initialized).
 
