@@ -84,7 +84,7 @@ duDatepicker('#datepicker', 'setLaterYears', 10);
 
 `setTheme` - Sets the `theme` configuration
 ```javascript
-duDatepicker('#datepicker', 'setTheme', 20);
+duDatepicker('#datepicker', 'setTheme', 'teal');
 ```
 
 `setDisabled` - Sets the `disabledDates` configuration
