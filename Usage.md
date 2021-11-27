@@ -36,17 +36,85 @@ duDatepicker('#datepicker', 'setValue', '08/01/2020');
 // date range mode
 duDatepicker('#daterange', 'setValue', '08/01/2020-08/05/2020');
 ```
+
 `show` - Programmatically shows the date picker
 ```javascript
 duDatepicker('#datepicker', 'show');
 ```
+
 `hide` - Programmatically hides the date picker
 ```javascript
 duDatepicker('#datepicker', 'hide');
 ```
+
 `destroy` - Removes the date picker plugin
 ```javascript
 duDatepicker('#datepicker', 'destroy');
+```
+
+`setMinDate` - Sets the `minDate` configuration
+```javascript
+duDatepicker('#datepicker', 'setMinDate', 'today');
+```
+
+`setMaxDate` - Sets the `maxDate` configuration
+```javascript
+duDatepicker('#datepicker', 'setMaxDate', 'today');
+```
+
+`setMinYear` - Sets the `minYear` configuration
+```javascript
+duDatepicker('#datepicker', 'setMinYear', 1990);
+```
+
+`setMaxYear` - Sets the `maxYear` configuration
+```javascript
+duDatepicker('#datepicker', 'setMaxYear', 2021);
+```
+
+`setPriorYears` - Sets the `priorYears` configuration
+```javascript
+duDatepicker('#datepicker', 'setPriorYears', 20);
+```
+
+`setLaterYears` - Sets the `laterYears` configuration
+```javascript
+duDatepicker('#datepicker', 'setLaterYears', 10);
+```
+
+`setTheme` - Sets the `theme` configuration
+```javascript
+duDatepicker('#datepicker', 'setTheme', 20);
+```
+
+`setDisabled` - Sets the `disabledDates` configuration
+```javascript
+duDatepicker('#datepicker', 'setDisabled', ['11/10/2021', '11/15/2021']);
+```
+
+`setDisabledDays` - Sets the `disabledDays` configuration
+```javascript
+duDatepicker('#datepicker', 'setDisabledDays', ['Sun', 'Sat']);
+```
+
+`setI18n` - Sets the internationalization (`i18n`) configuration
+```javascript
+// string
+duDatepicker('#datepicker', 'setI18n', 'ru');
+// object
+duDatepicker('#datepicker', 'setI18n', duDatepicker.i18n.ru);
+// custom
+duDatepicker('#datepicker', 'setI18n', new duDatepicker.i18n.Locale(months, null, days, null, null, 1));
+```
+
+
+You can also call multiple 'setter' methods at once by calling `set`:
+```javascript
+duDatepicker('#datepicker', 'set', {
+  setTheme: 'blue',
+  setI18n: 'ru',
+  setDisabledDays: ['Sun', 'Sat']
+});
 ```
 
 ## Min and Max
