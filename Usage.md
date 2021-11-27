@@ -107,7 +107,7 @@ duDatepicker('#datepicker', 'setI18n', duDatepicker.i18n.ru);
 duDatepicker('#datepicker', 'setI18n', new duDatepicker.i18n.Locale(months, null, days, null, null, 1));
 ```
 
-
+### Calling multiple methods
 You can also call multiple 'setter' methods at once by calling `set`:
 ```javascript
 duDatepicker('#datepicker', 'set', {
