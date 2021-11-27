@@ -32,9 +32,9 @@ duDatepicker(
   minYear: null,
   // Determines the maximum year of selectable date
   maxYear: null,
-  // Determines how many years (earlier than currently selected year) to display
+  // Determines how many years (earlier than currently selected year) to display in the year selection
   priorYears: 50,
-  // Determines how many years (later than currently selected year) to display
+  // Determines how many years (later than currently selected year) to display in the year selection
   laterYears: 25,
   // Array of dates to be disabled (format should be the same as the specified format)
   disabledDates: [],    
