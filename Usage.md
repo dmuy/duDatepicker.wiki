@@ -116,6 +116,7 @@ duDatepicker('#datepicker', 'set', {
   setDisabledDays: ['Sun', 'Sat']
 });
 ```
+Object key is the name of the built-in method you want to call, and the value is the method parameter.
 
 ## Min and Max
 You can also specify the mininum and/or maximum date the user can select on othe date picker.
