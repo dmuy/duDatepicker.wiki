@@ -35,6 +35,27 @@ Use as a component (custom element)
 <du-datepicker :options="{ auto: true, format: 'yyyy-mm-dd' }" data-theme="red" data-maxdate="today" />
 ```
 
+#### Calling built-in methods
+Add a `ref` property to the component:
+```html
+<du-datepicker ref="datepicker" />
+```
+Call method:
+```javascript
+// set theme
+this.$refs.datepicker.setTheme('dark')
+
+// set value
+this.$refs.datepicker.setValue('12/01/2021')
+
+// call multiple setters
+this.$refs.datepicker.set({
+  setTheme: 'dark',
+  setValue: '12/01/2021'
+})
+```
+See list of built-in methods here: [built-in methods](https://github.com/dmuy/duDatepicker/wiki/Usage#usable-built-in-methods)
+
 ### Directive
 Use as directive
 ```html
