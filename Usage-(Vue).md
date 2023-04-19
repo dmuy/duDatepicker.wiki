@@ -1,4 +1,5 @@
-## Script
+## Plugin
+### Vue 2
 In your `app.js`
 ```javascript
 import Vue from 'vue'
@@ -11,8 +12,25 @@ Vue.use(vueDatePicker)
 Vue.use(vueDatePicker, { theme: 'dark', format: 'mmmm d, yyyy' })
 ```
 
+### Vue 3
+In your `app.js`
+```javascript
+import { createApp } from 'vue'
+import vueDatePicker from '@dmuy/datepicker/vue3-datepicker'
+
+const app = createApp({
+  /* root component options */
+})
+
+// default
+app.use(vueDatePicker)
+
+// Or add some global options
+app.use(vueDatePicker, { theme: 'dark', format: 'mmmm d, yyyy' })
+```
+
 ### Nuxt
-In the `plugins` folder, create `duDatepicker.js` and paste the script above (only use one line of `Vue.use()`)
+In the `plugins` folder, create `duDatepicker.js` and paste the Vue 2 script above (only use one line of `Vue.use()`)
 
 In `nuxt.config.js`
 ```javascript
@@ -22,6 +40,20 @@ export default {
   ]
 }
 ```
+
+### Nuxt 3
+Create a plugin file `plugins/duDatepicker.client.js`.
+```javascript
+import vueDatePicker from '@dmuy/datepicker/vue3-datepicker'
+
+export default defineNuxtPlugin((nuxtApp) => {
+  // default
+  nuxtApp.vueApp.use(vueDatePicker)
+  // or add some global options
+  nextApp.vueApp.use(vueDatePicker, { theme: 'dark', format: 'mmmm d, yyyy' })
+})
+```
+*Note: This method is not yet tested.*
 
 ## Markup
 
