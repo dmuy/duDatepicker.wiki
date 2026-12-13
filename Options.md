@@ -1,135 +1,174 @@
-Calling `duDatepicker()` will initialize the date picker. If `selectors` is not provided, the plugin will look for input elements with the class `duDatepicker-input`.
+Calling `duDatepicker()` initializes the date picker. If no target is given, it looks for input elements with the class `duDatepicker-input`.
 ```javascript
 duDatepicker(
-  [selectors],  // optional; input element selectors; input element; Array or NodeList of input elements
-  [config],     // optional; date picker configurations
-  [...params]   // optional; this is used when calling date picker built-in methods which requires parameters like 'setValue'
+  [target],     // optional; selector, input element, or array/NodeList of input elements
+  [options],    // optional; date picker configurations (see below)
 )
+
+// Calling a built-in method (see Usage)
+duDatepicker(target, method, ...params)   // i.e. duDatepicker('#datepicker', 'setValue', 'August 17, 2026')
+```
+
+To set the defaults for every date picker initialized afterwards, use `duDatepicker.defaults()`. Calling it again replaces the defaults set before:
+```javascript
+duDatepicker.defaults({ format: 'yyyy-mm-dd', theme: 'teal', clearBtn: true })
 ```
 
 ## Configurations
 ```javascript
 {
-  // Determines the date format
+  // Initial value, used when the input has none: a date string in `format` or a Date.
+  // Range mode: two dates joined with `rangeDelim`, or a [from, to] pair. Multiple mode: a comma-separated string or an array
+  value: null,
+  // What the date picker selects: 'date', 'month' (the first of the month) or 'year' (January 1)
+  type: 'date',
+  // Format of the input value; month and year pickers default to 'mmmm yyyy' and 'yyyy'
   format: 'mm/dd/yyyy',
-  // Determines the date format of the 'datechanged' callback; 'format' config will be used by default
+  // Format of the dates in the `dateChanged` data and the `data-value`/`data-range-*` attributes; defaults to `format`
   outFormat: null,
-  // Determines the color theme of the date picker
+  // Format of the date shown in the header; month and year pickers default to 'mmm yyyy' and 'yyyy'
+  // (`selectFormat`, the v2 name, still works)
+  selectedFormat: 'D, mmm d',
+  // Color theme: 'blue', 'red', 'green', 'teal', 'purple', 'indigo' or a custom one; the `data-theme` attribute takes precedence
   theme: 'blue',
-  // Determines if clicking the date will automatically select it; OK button will not be displayed if true
-  auto: false,  
-  // Determines if Clear button is displayed
-  clearBtn: false,      
-  // Determines if Cancel button is displayed
-  cancelBtn: false,     
-  // Determines if clicking the overlay will close the date picker
-  overlayClose: true,   
-  // Determines the minimum selectable date
+  // Uses the dark variant of the theme; 'auto' follows the system setting. The `data-dark-mode` attribute takes precedence
+  darkMode: false,
+  // Selects the date on click and closes, without the OK button (single date mode)
+  auto: false,
+  // Shows the date picker as a popover below the input instead of a dialog
+  inline: false,
+  // Shows the Clear button
+  clearBtn: false,
+  // Shows the Cancel button
+  cancelBtn: true,
+  // Shows a button that moves the view to today's date
+  todayBtn: false,
+  // Shows years in the Buddhist Era (Gregorian year + 543)
+  buddhistEra: false,
+  // Closes the date picker when the overlay is clicked
+  overlayClose: true,
+  // Minimum selectable date: a string in `format`, a Date or 'today'; the `data-mindate` attribute takes precedence
   minDate: null,
-  // Determines the maximum selectable date
+  // Maximum selectable date: a string in `format`, a Date or 'today'; the `data-maxdate` attribute takes precedence
   maxDate: null,
-  // Determines the minimum year of selectable date
+  // Minimum selectable year
   minYear: null,
-  // Determines the maximum year of selectable date
+  // Maximum selectable year
   maxYear: null,
-  // Determines how many years (earlier than currently selected year) to display in the year selection
+  // Number of years before the year in view listed in the years view
   priorYears: 50,
-  // Determines how many years (later than currently selected year) to display in the year selection
+  // Number of years after the year in view listed in the years view
   laterYears: 25,
-  // Array of dates to be disabled (format should be the same as the specified format)
-  disabledDates: [],    
-  // Array of days of the week to be disabled (i.e. Monday, Tuesday, Mon, Tue, Mo, Tu)
-  disabledDays: [],     
-  // Determines if date picker range mode is on
+  // Dates and date ranges ('from-to') to disable, as strings in `format` or Dates (date picker only)
+  disabledDates: [],
+  // Days of the week to disable, by name (i.e. 'Monday', 'Mon', 'Mo') (date picker only)
+  disabledDays: [],
+  // Selects a date range
   range: false,
-  // Range string delimiter
+  // Delimiter between the two dates of a range value
   rangeDelim: '-',
-  // Date from target input element (range mode)
-  fromTarget: null,     
-  // Date to target input element (range mode)
-  toTarget: null, 
-  // Determines if date picker can select multiple dates
+  // What a click does once a range is complete: 'restart' starts a new range from the clicked date,
+  // 'nearest' moves the nearest end of the range to it
+  rangeReselect: 'restart',
+  // Maximum number of days a range can span, both ends included (i.e. 7); null for no limit
+  maxRange: null,
+  // Input that displays the start date (range mode); selector or element
+  fromTarget: null,
+  // Input that displays the end date (range mode); selector or element
+  toTarget: null,
+  // Selects multiple dates
   multiple: false,
-  // callback functions
+  // Callback functions (see below)
   events: {
-    // Callback function on date selection
     dateChanged: null,
-    // Function call to execute custom date range format (displayed on the input) upon selection
     onRangeFormat: null,
-    // Callback function when date picker is initialized null,  
     ready: null,
-    // Callback function when date picker is shown
     shown: null,
-    // Callback function when date picker is hidden
     hidden: null
   },
-  // internationalization
+  // Locale: a preset name ('en', 'ru', 'es', 'tr', 'fa', 'fr', 'de', 'ja', 'pt', 'vi', 'zh') or locale data
   i18n: 'en',
-  // first day of the week (1 - 7; Monday - Sunday); default will be fetched from i18n.firstDay
+  // First day of the week (1 - 7; Monday - Sunday); defaults to the locale's
   firstDay: null,
-  // parent element where the date picker DOM will be added
+  // Element, or selector of the element, the date picker is added to
   root: 'body'
 }
 ```
+
+Notes:
+* **Month and year pickers:** `type: 'month'` and `type: 'year'` work with `multiple` but not with `range`. `minDate` and `maxDate` limit whole months and years. `disabledDates` and `disabledDays` apply only to the date picker.
+* **Buddhist Era:** with `buddhistEra: true`, date strings (values, `minDate`, `maxDate`, `disabledDates`) are read as Buddhist Era too. `Date` objects, `minYear` and `maxYear` stay Gregorian.
+* **TypeScript:** the options are typed as `DatePickerOptions`:
+  ```ts
+  import duDatepicker, { type DatePickerOptions } from '@dmuy/datepicker'
+  ```
+
 ### Callback functions
+In every callback, `this` is the date picker instance, which is also passed as the last argument.
 ```javascript
 events: {
   /**
-   * Callback function on date (or date range) selection
-   * Parameters: 
-   *    data       - Object contains the data of the selected date. Property starting with underscore is a Date object
-   *                 Default { _date, date }
-   *                 Range mode { _dateFrom, dateFrom, _dateTo, dateTo , value - formatted date range }
-   *    datepicker - The date picker object instance
-   */
-  dateChanged(data, datepicker);
-
-  /**
-   * Callback function to for custom date range formatting (displayed on the input) upon selection
+   * Called when the value changes, through the date picker or `setValue`
    * Parameters:
-   *     from - Date object of the selected start date
-   *     to   - Date object of the selected end date
+   *    data       - Data of the selected date(s). Properties starting with an underscore are Date objects;
+   *                 the others are formatted with `outFormat` (or `format`). Values are null when cleared.
+   *                   Default mode   { _date, date }
+   *                   Range mode     { _dateFrom, dateFrom, _dateTo, dateTo, value } - value: the text shown on the input
+   *                   Multiple mode  { _dates, dates } - in ascending order
+   *    datepicker - The date picker instance
    */
-  onRangeFormat(from, to);
+  dateChanged(data, datepicker) {},
 
   /**
-   * Callback function when date picker is initialized
-   * Parameter:
-   *     datepicker - The date picker object instance
+   * Returns the text to show on the input for a date range (range mode)
+   * Parameters:
+   *    from       - Date object of the start date
+   *    to         - Date object of the end date
+   *    datepicker - The date picker instance
    */
-  ready(datepicker);
+  onRangeFormat(from, to, datepicker) { return '' },
 
   /**
-   * Callback function when date picker is shown
+   * Called once the date picker is initialized
    */
-  shown();
-  
+  ready(datepicker) {},
+
   /**
-   * Callback function when date picker is hidden
+   * Called after the date picker is shown
    */
-  hidden();
+  shown(datepicker) {},
+
+  /**
+   * Called after the date picker is hidden
+   */
+  hidden(datepicker) {}
 }
 ```
 
 ## Formatting
-The default string format of the date is `mm/dd/yyyy`.
-| Variable      | Code         | Output  |
-| ------------- |--------------|---------|
-| Month         | `m`          | 1 to 12 |
-|               | `mm`         | 01 to 12|
-|               | `mmm`        | Jan     |
-|               | `mmmm`       | January |
-| Date          | `d`          | 1       |
-|               | `dd`         | 01      |
-| Day           | `D`          | Mon (Monday) |
-|               | `DD`         | Monday  |
-| Year          | `yy`         | 16      |
-|               | `yyyy`       | 2016    |
+The default date format is `mm/dd/yyyy`.
 
-You can specify the format you want by adding a parameter on initialization:
+| Variable | Code   | Output       |
+| -------- | ------ | ------------ |
+| Month    | `m`    | 1 to 12      |
+|          | `mm`   | 01 to 12     |
+|          | `mmm`  | Jan          |
+|          | `mmmm` | January      |
+| Date     | `d`    | 1 to 31      |
+|          | `dd`   | 01 to 31     |
+| Day      | `D`    | Mon (Monday) |
+|          | `DD`   | Monday       |
+| Year     | `yy`   | 26           |
+|          | `yyyy` | 2026         |
+
+Text in square brackets is kept as is, i.e. `[Week of] mmm d`.
+
+Month and day names come from the locale (`i18n`).
+
+Set the format on initialization:
 ```javascript
-//Initializes the date picker and uses the specified format
-duDatepicker('#datepicker', { format: 'mm-dd-yyy' });
+duDatepicker('#datepicker', { format: 'mm-dd-yyyy' })
 ```
-The above code will output a date in this format `mm-dd-yyyy`, for example: `10-31-2016` - which is October 31, 2016.
-You can specify other format you want, like `mmm dd, yyyy` which would output something like `Oct 01, 2016`.
+This gives a date like `10-31-2026` (October 31, 2026). `mmm dd, yyyy` gives `Oct 01, 2026`.
+
+A format without a day (i.e. `mmmm yyyy`) is read as the first of the month. A format without a month (i.e. `yyyy`) is read as January 1.
